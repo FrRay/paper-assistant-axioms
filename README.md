@@ -1,20 +1,47 @@
-# Paper Assistant Axioms
+<p align="center">
+  <img src="assets/readme-banner.png" alt="Paper Assistant Axioms - evidence-first AI paper assistance" width="100%" />
+</p>
 
-An evidence-first Agent Skill that helps AI clarify what you actually want from a paper before it summarizes, searches, evaluates novelty, checks reproducibility, or drafts academic text.
+<h1 align="center">Research discipline for AI paper work</h1>
 
-Most paper-assistance prompts begin too broadly: "help me read this paper", "find related work", "summarize this thesis", "is this model reproducible", "what is the innovation point". This skill turns those requests into structured academic tasks governed by eight axioms: evidence, boundary, traceability, innovation, fidelity, search, reproducibility, and author control.
+<p align="center">
+  Gives your AI paper-reading discipline. Stops it from turning research into vague, unsupported summaries.
+</p>
 
-## What This Skill Does
+<p align="center">
+  <a href="#install"><img alt="Install with npx skills add" src="https://img.shields.io/badge/install-npx%20skills%20add-111827?style=for-the-badge" /></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-0f766e?style=for-the-badge" /></a>
+  <a href="skills/paper-assistant-axioms/SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/agent%20skill-SKILL.md-334155?style=for-the-badge" /></a>
+</p>
 
-`paper-assistant-axioms` gives your AI a disciplined way to ask and answer five questions:
+<p align="center">
+  <sub>
+    <a href="#why-it-exists">Why</a> /
+    <a href="#install">Install</a> /
+    <a href="#axiom-stack">Axiom Stack</a> /
+    <a href="#use-cases">Use Cases</a> /
+    <a href="#output-discipline">Output Discipline</a> /
+    <a href="#star-history">Star History</a>
+  </sub>
+</p>
 
-- **What task is being performed?** Reading, search, innovation extraction, reproducibility assessment, writing, review, revision, or planning.
-- **What evidence supports the answer?** Paper text, figures, tables, equations, code, data, experiments, cited work, or inference.
-- **What can the current material justify?** Factual summary, method understanding, contribution analysis, writing material, or a hypothesis that still needs verification.
-- **How should literature search be controlled?** Concepts, synonyms, time range, database scope, inclusion rules, exclusion rules, and screening stages.
-- **What is realistic to reproduce?** Code availability, data access, dependencies, checkpoints, preprocessing, training details, evaluation scripts, and compute cost.
+---
 
-The result is a paper assistant that helps you clarify intent before producing output.
+## Why It Exists
+
+Most paper-assistance prompts start with an underspecified request:
+
+```text
+"help me read this paper"
+"find related work"
+"summarize this thesis"
+"is this model reproducible?"
+"what is the innovation point?"
+```
+
+Those prompts hide several different jobs. A good research assistant must first identify the job, then decide what evidence can support it.
+
+`paper-assistant-axioms` gives AI agents a compact rule system for that first step. It turns broad paper requests into traceable academic workflows governed by eight axioms: evidence, boundary, traceability, innovation, fidelity, search, reproducibility, and author control.
 
 ## Install
 
@@ -30,13 +57,35 @@ You can also copy the skill file directly:
 skills/paper-assistant-axioms/SKILL.md
 ```
 
-## Skill
+## What This Skill Clarifies
 
-| Skill folder | Install name | Description |
-| --- | --- | --- |
-| `paper-assistant-axioms` | `paper-assistant-axioms` | Evidence-first paper assistance for reading, search, innovation extraction, reproducibility checks, academic writing, and review |
+| Question | What the AI must resolve before answering |
+| --- | --- |
+| What task is being performed? | Reading, search, innovation extraction, reproducibility assessment, writing, review, revision, or planning. |
+| What evidence supports the answer? | Paper text, figures, tables, equations, code, data, experiments, cited work, or inference. |
+| What can the current material justify? | Factual summary, method understanding, contribution analysis, writing material, or a hypothesis that still needs verification. |
+| How should literature search be controlled? | Concepts, synonyms, time range, database scope, inclusion rules, exclusion rules, and screening stages. |
+| What is realistic to reproduce? | Code availability, data access, dependencies, checkpoints, preprocessing, training details, evaluation scripts, and compute cost. |
 
-## The Eight Axioms
+## Axiom Stack
+
+```mermaid
+flowchart TD
+  A["User request"] --> B["Task Boundary"]
+  B --> C["Evidence First"]
+  C --> D["Traceability"]
+  D --> E{"Task type"}
+  E --> F["Reading: compression fidelity"]
+  E --> G["Search: controlled retrieval"]
+  E --> H["Innovation: prior work vs contribution"]
+  E --> I["Reproduction: code/data reality"]
+  E --> J["Writing: claim-to-evidence discipline"]
+  F --> K["Author Control"]
+  G --> K
+  H --> K
+  I --> K
+  J --> K
+```
 
 | Axiom | Constraint |
 | --- | --- |
@@ -57,7 +106,7 @@ skills/paper-assistant-axioms/SKILL.md
 Use $paper-assistant-axioms to summarize this paper. Keep each claim traceable to sections, figures, or tables.
 ```
 
-The skill pushes the assistant to preserve the research problem, method, datasets, baselines, metrics, ablations, results, and limitations.
+The skill preserves the research problem, method, datasets, baselines, metrics, ablations, results, and limitations.
 
 ### Build a repeatable literature search
 
@@ -101,12 +150,23 @@ Task type: reading | search | innovation | reproduction | writing | review | rev
 
 It then applies the matching workflow:
 
-- **Reading:** preserve bibliographic identity, problem, method, experiment, result, limitation, and contribution.
-- **Search:** build concept groups, database-ready queries, screening rules, and evidence extraction tables.
-- **Innovation:** classify candidate contribution type and attach evidence, difference, validation, and risk.
-- **Reproduction:** inspect code, data, environment, training, evaluation, and missing artifacts.
-- **Writing:** keep claims tied to evidence and avoid invented citations, results, or experiments.
-- **Review:** lead with unsupported claims, unclear novelty, missing baselines, weak evidence, method ambiguity, and reproduction gaps.
+| Task type | Discipline |
+| --- | --- |
+| Reading | Preserve bibliographic identity, problem, method, experiment, result, limitation, and contribution. |
+| Search | Build concept groups, database-ready queries, screening rules, and evidence extraction tables. |
+| Innovation | Classify candidate contribution type and attach evidence, difference, validation, and risk. |
+| Reproduction | Inspect code, data, environment, training, evaluation, and missing artifacts. |
+| Writing | Keep claims tied to evidence and avoid invented citations, results, or experiments. |
+| Review | Lead with unsupported claims, unclear novelty, missing baselines, weak evidence, method ambiguity, and reproduction gaps. |
+
+## Skill Metadata
+
+| Field | Value |
+| --- | --- |
+| Skill folder | `skills/paper-assistant-axioms` |
+| Install name | `paper-assistant-axioms` |
+| Primary file | [`SKILL.md`](skills/paper-assistant-axioms/SKILL.md) |
+| Search reference | [`search-and-screening.md`](skills/paper-assistant-axioms/references/search-and-screening.md) |
 
 ## Project Structure
 
@@ -126,6 +186,18 @@ paper-assistant-axioms/
   examples/
     README.md
 ```
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/#FrRay/paper-assistant-axioms&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=FrRay/paper-assistant-axioms&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=FrRay/paper-assistant-axioms&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=FrRay/paper-assistant-axioms&type=Date" />
+    </picture>
+  </a>
+</p>
 
 ## License
 

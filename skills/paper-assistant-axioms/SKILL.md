@@ -63,7 +63,7 @@ Use this structure:
 
 When planning or refining literature search:
 
-1. Build concept groups instead of one keyword list.
+1. Build concept groups from the topic; avoid a single keyword list.
 2. Include synonyms, spelling variants, model names, dataset names, and application terms.
 3. Define inclusion and exclusion criteria before screening.
 4. Produce database-specific search strings when the user names a database.
