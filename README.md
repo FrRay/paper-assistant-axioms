@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme-banner.png" alt="Paper Assistant Axioms - evidence-first AI paper assistance" width="100%" />
+  <img src="assets/readme-banner.png" alt="Paper Assistant Axioms pixel-art banner with a cat-ear research assistant organizing evidence links" width="100%" />
 </p>
 
 <h1 align="center">Research discipline for AI paper work</h1>
