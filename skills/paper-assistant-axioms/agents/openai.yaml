@@ -1,0 +1,7 @@
+interface:
+  display_name: "Paper Assistant Axioms"
+  short_description: "Evidence-first paper assistance workflows"
+  default_prompt: "Use $paper-assistant-axioms to help me read, search, evaluate, or draft academic paper work with evidence-first discipline."
+
+policy:
+  allow_implicit_invocation: true
